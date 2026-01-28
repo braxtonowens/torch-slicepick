@@ -1,6 +1,6 @@
 # https://peps.python.org/pep-0517/
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 # read more about configuring hatch at:
@@ -9,10 +9,14 @@ build-backend = "hatchling.build"
 only-include = ["src"]
 sources = ["src"]
 
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
 # https://peps.python.org/pep-0621/
 [project]
 name = "torch-slicepick"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A PyTorch-based tool for automatically selecting the most informative slice from a tomogram using entropy, gradient, and edge-based features."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -114,6 +118,7 @@ skip-magic-trailing-comma = false  # default is false
 minversion = "7.0"
 addopts = ["--color=yes"]
 testpaths = ["tests"]
+pythonpath = ["src"]
 filterwarnings = ["error"]
 
 # https://mypy.readthedocs.io/en/stable/config_file.html
