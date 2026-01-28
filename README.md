@@ -1,0 +1,34 @@
+# torch-slicepick
+
+[![License](https://img.shields.io/pypi/l/torch-slicepick.svg?color=green)](https://github.com/braxtonowens/torch-slicepick/raw/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/torch-slicepick.svg?color=green)](https://pypi.org/project/torch-slicepick)
+[![Python Version](https://img.shields.io/pypi/pyversions/torch-slicepick.svg?color=green)](https://python.org)
+[![CI](https://github.com/braxtonowens/torch-slicepick/actions/workflows/ci.yml/badge.svg)](https://github.com/braxtonowens/torch-slicepick/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/braxtonowens/torch-slicepick/branch/main/graph/badge.svg)](https://codecov.io/gh/braxtonowens/torch-slicepick)
+
+A PyTorch-based tool for automatically selecting the most informative slice from a tomogram using entropy, gradient, and edge-based features.
+
+## Development
+
+The easiest way to get started is to use the [github cli](https://cli.github.com)
+and [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```sh
+gh repo fork braxtonowens/torch-slicepick --clone
+# or just
+# gh repo clone braxtonowens/torch-slicepick
+cd torch-slicepick
+uv sync
+```
+
+Run tests:
+
+```sh
+uv run pytest
+```
+
+Lint files:
+
+```sh
+uv run pre-commit run --all-files
+```
