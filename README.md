@@ -8,6 +8,25 @@
 
 A PyTorch-based tool for automatically selecting the most informative slice from a tomogram using entropy, gradient, and edge-based features.
 
+## Install
+
+From source (recommended for now):
+
+```sh
+git clone https://github.com/braxtonowens/torch-slicepick.git
+cd torch-slicepick
+
+# recommended: create/activate a venv first
+python -m pip install -e .
+```
+
+To run tests:
+
+```sh
+python -m pip install -e ".[test]"
+pytest
+```
+
 ## Usage
 
 The primary API returns the **best slice index** (z) for a `[D, H, W]` volume:
