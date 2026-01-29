@@ -10,11 +10,15 @@ __author__ = "C. Braxton Owens"
 __email__ = "cbraxtonowens@gmail.com"
 
 from .slicepick import (  # noqa: E402
-    get_slice,
-    get_slice_from_volume,
+    extract_slice,
+    extract_slice_from_volume,
+    pick_slice_index,
+    pick_slice_index_from_volume,
 )
 
 __all__ = [
-    "get_slice",
-    "get_slice_from_volume",
+    "pick_slice_index",
+    "pick_slice_index_from_volume",
+    "extract_slice",
+    "extract_slice_from_volume",
 ]

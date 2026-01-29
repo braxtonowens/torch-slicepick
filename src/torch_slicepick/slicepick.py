@@ -1,6 +1,7 @@
 """Torch-accelerated slice picking from tomograms (NumPy volumes).
 
-This module intentionally exposes a minimal API: return the best slice as a NumPy array.
+This module's primary output is the best slice index (z) from a [D, H, W] volume.
+Convenience helpers are provided to return the slice array when desired.
 """
 
 from __future__ import annotations
@@ -99,7 +100,7 @@ def _pool_mean(stack: torch.Tensor) -> torch.Tensor:
     return stack.mean(dim=0)
 
 
-def get_slice_from_volume(
+def pick_slice_index_from_volume(
     volume: np.ndarray,
     *,
     device: str | None = "auto",
@@ -109,8 +110,8 @@ def get_slice_from_volume(
     gamma: float = 0.2,
     center_halfwidth_frac: float = 1 / 3,
     refine_within_best: bool = True,
-) -> np.ndarray:
-    """Return the best slice (NumPy array) from a [D,H,W] volume."""
+) -> int:
+    """Return the best slice index (z) from a [D,H,W] volume."""
     if volume.ndim != 3:
         raise ValueError(f"Expected volume with shape [D,H,W], got {volume.shape}")
     if thickness <= 0:
@@ -188,17 +189,55 @@ def get_slice_from_volume(
         z0, z1 = slab_bounds[k_best]
         best_slice_idx = (z0 + z1) // 2
 
-    return volume[best_slice_idx]
+    return int(best_slice_idx)
 
 
-def get_slice(path_to_numpy_array: str | Path, *, device: str | None = "auto") -> np.ndarray:
+def pick_slice_index(path_to_numpy_array: str | Path, *, device: str | None = "auto") -> int:
     """
-    Load a .npy tomogram from disk and return the best slice as a NumPy array.
-
-    This is the "one-liner" public API.
+    Load a .npy tomogram from disk and return the best slice index (z).
     """
     path = Path(path_to_numpy_array)
     vol = np.load(path, allow_pickle=False)
     if not isinstance(vol, np.ndarray):
         raise TypeError(f"Expected numpy.ndarray in {path}, got {type(vol)}")
-    return get_slice_from_volume(vol, device=device)
+    return pick_slice_index_from_volume(vol, device=device)
+
+
+def extract_slice_from_volume(
+    volume: np.ndarray,
+    *,
+    device: str | None = "auto",
+    thickness: int = 4,
+    alpha: float = 0.3,
+    beta: float = 0.5,
+    gamma: float = 0.2,
+    center_halfwidth_frac: float = 1 / 3,
+    refine_within_best: bool = True,
+) -> np.ndarray:
+    """Return the best slice array from a [D,H,W] volume."""
+    z = pick_slice_index_from_volume(
+        volume,
+        device=device,
+        thickness=thickness,
+        alpha=alpha,
+        beta=beta,
+        gamma=gamma,
+        center_halfwidth_frac=center_halfwidth_frac,
+        refine_within_best=refine_within_best,
+    )
+    return volume[z]
+
+
+def extract_slice(path_to_numpy_array: str | Path, *, device: str | None = "auto") -> np.ndarray:
+    """Load a .npy tomogram from disk and return the best slice array."""
+    path = Path(path_to_numpy_array)
+    vol = np.load(path, allow_pickle=False)
+    if not isinstance(vol, np.ndarray):
+        raise TypeError(f"Expected numpy.ndarray in {path}, got {type(vol)}")
+    z = pick_slice_index_from_volume(vol, device=device)
+    return vol[z]
+
+
+# Backwards-compatible aliases (kept for now; prefer the new names above).
+get_slice_from_volume = extract_slice_from_volume
+get_slice = extract_slice

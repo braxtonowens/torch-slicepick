@@ -109,3 +109,7 @@ ENV/
 # IDE settings
 .vscode/
 .idea/
+
+# Local scratch scripts (not tracked)
+local/
+scratch/
