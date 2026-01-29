@@ -10,21 +10,18 @@ A PyTorch-based tool for automatically selecting the most informative slice from
 
 ## Install
 
-From source (recommended for now):
-
 ```sh
 git clone https://github.com/braxtonowens/torch-slicepick.git
 cd torch-slicepick
 
-# recommended: create/activate a venv first
-python -m pip install -e .
+# Create a local virtual environment and install dependencies
+uv sync
 ```
 
 To run tests:
 
 ```sh
-python -m pip install -e ".[test]"
-pytest
+uv run pytest
 ```
 
 ## Usage
@@ -47,17 +44,6 @@ best_slice = torch_slicepick.extract_slice_from_volume(vol, device="auto")
 ```
 
 ## Development
-
-The easiest way to get started is to use the [github cli](https://cli.github.com)
-and [uv](https://docs.astral.sh/uv/getting-started/installation/):
-
-```sh
-gh repo fork braxtonowens/torch-slicepick --clone
-# or just
-# gh repo clone braxtonowens/torch-slicepick
-cd torch-slicepick
-uv sync
-```
 
 Run tests:
 
